@@ -51,7 +51,7 @@ main {
   position: relative;
   max-width: 760px;
   margin: 0 auto;
-  padding: 48px 20px 64px;
+  padding: 18px 20px 64px;
 }
 
 a { color: var(--link); }
@@ -87,7 +87,6 @@ p { margin: 0 0 14px; }
 .subtitle { color: var(--muted); margin: 0 0 10px; }
 .links a { margin-right: 4px; }
 
-.nav { font-size: 0.95em; margin-bottom: 28px; }
 
 ul { padding-left: 20px; margin: 0; }
 li { margin-bottom: 6px; }
@@ -133,7 +132,7 @@ footer {
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
-  main { padding-top: 28px; }
+  main { padding-top: 12px; }
   .top { flex-direction: column-reverse; gap: 16px; }
   .top img.me { width: 160px; }
   .news .when { display: block; width: auto; }
@@ -143,12 +142,24 @@ footer {
   .photos { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* top bar: page links on the left, light/dark toggle on the right */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 36px;
+  padding-bottom: 8px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--rule);
+}
+.bar nav a, .bar nav span { margin-right: 20px; }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+.bar .here { color: var(--text); font-weight: bold; }
+
 /* light/dark toggle: shows the moon in light mode, the sun in dark mode */
 .theme-toggle {
   display: none;
-  position: absolute;
-  top: 14px;
-  right: 16px;
   padding: 4px;
   background: none;
   border: none;
@@ -166,3 +177,41 @@ footer {
   :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
   :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
 }
+
+/* photo pop-up */
+.lightbox {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92vh;
+  overflow: visible;
+}
+.lightbox:focus { outline: none; }
+.lightbox::backdrop { background: rgba(10, 14, 20, 0.85); }
+.lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  cursor: zoom-out;
+}
+.lightbox.page img {
+  background: #fff;
+  padding: 18px 26px;
+  box-sizing: border-box;
+}
+.lightbox-close {
+  position: fixed;
+  top: 10px;
+  right: 18px;
+  font-size: 36px;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.photos a { cursor: zoom-in; }

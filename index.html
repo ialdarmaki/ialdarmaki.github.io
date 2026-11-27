@@ -10,13 +10,17 @@
 </head>
 <body>
 <main>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <g class="moon"><path d="M12.5 3.2a4.6 4.6 0 1 0 5.6 6.3 4 4 0 0 1-5.6-6.3z"/></g>
-      <g class="sun"><circle cx="14" cy="8" r="3.2"/><path d="M14 2.2v1.3M18.1 3.9l-.9.9M19.8 8h-1.3M9.9 3.9l.9.9M8.2 8h1.3"/></g>
-      <path class="cloud" d="M7 20.5h9.5a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.4 1.3A3 3 0 0 0 7 20.5z"/>
-    </svg>
-  </button>
+  <header class="bar">
+    <nav><span class="here">Home</span>
+      <a href="photos.html">Photos</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="moon"><path d="M12.5 3.2a4.6 4.6 0 1 0 5.6 6.3 4 4 0 0 1-5.6-6.3z"/></g>
+        <g class="sun"><circle cx="14" cy="8" r="3.2"/><path d="M14 2.2v1.3M18.1 3.9l-.9.9M19.8 8h-1.3M9.9 3.9l.9.9M8.2 8h1.3"/></g>
+        <path class="cloud" d="M7 20.5h9.5a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.4 1.3A3 3 0 0 0 7 20.5z"/>
+      </svg>
+    </button>
+  </header>
 
   <div class="top">
     <div class="text">
@@ -27,8 +31,7 @@
         <!-- CV link off for now:
         <a href="files/CV_Ibrahim_Aldarmaki.pdf">CV</a> / -->
         <a href="https://scholar.google.com/citations?user=7NfHXYwAAAAJ&amp;hl=en">Scholar</a> /
-        <a href="https://github.com/ialdarmaki">GitHub</a> /
-        <a href="photos.html">Photos</a>
+        <a href="https://github.com/ialdarmaki">GitHub</a>
       </p>
     </div>
     <img class="me" src="files/images/profile.png" alt="Ibrahim Aldarmaki">
@@ -62,7 +65,7 @@
   <p>I also like hiking and taking pictures, mostly of clouds and of places I have walked
   through. A few of them are <a href="photos.html">here</a>.</p>
 
-  <p>I still come back to the <a href="files/thesis_acknowledgment.png">acknowledgment</a> of my
+  <p>I still come back to the <a class="popup" href="files/thesis_acknowledgment.png">acknowledgment</a> of my
   undergraduate thesis. It reminds me of the unexpected paths that shape the way we think, and of
   the people who help us along the way.</p>
 

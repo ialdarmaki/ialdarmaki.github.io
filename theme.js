@@ -30,3 +30,32 @@
     });
   });
 })();
+
+// Image pop-up (photos, and links marked class="popup"). Click a photo to see it large, click
+// anywhere or press Esc to close. Without JavaScript, photos open as before.
+document.addEventListener('DOMContentLoaded', function () {
+  var links = document.querySelectorAll('.photos a, a.popup');
+  if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+
+  var box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('tabindex', '-1');
+  box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(box);
+  var big = box.querySelector('img');
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // keep "open in new tab"
+      e.preventDefault();
+      var small = link.querySelector('img');
+      big.src = link.href;
+      big.alt = small ? small.alt : '';
+      box.classList.toggle('page', link.classList.contains('popup'));
+      box.showModal();
+      box.focus(); // focus the pop-up itself, not the close button
+    });
+  });
+  box.addEventListener('click', function () { box.close(); });
+  box.addEventListener('close', function () { big.removeAttribute('src'); });
+});
